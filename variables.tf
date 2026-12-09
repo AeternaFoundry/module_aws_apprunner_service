@@ -156,7 +156,7 @@ EOT
         v.instance_configuration == null || (v.instance_configuration.cpu == null || (can(regex("256|512|1024|2048|4096|(0.25|0.5|1|2|4) vCPU", v.instance_configuration.cpu))))
       )
     ])
-    error_message = ""
+    error_message = "must match 256|512|1024|2048|4096|(0.25|0.5|1|2|4) vCPU"
   }
   validation {
     condition = alltrue([
@@ -164,7 +164,7 @@ EOT
         v.instance_configuration == null || (v.instance_configuration.memory == null || (can(regex("512|1024|2048|3072|4096|6144|8192|10240|12288|(0.5|1|2|3|4|6|8|10|12) GB", v.instance_configuration.memory))))
       )
     ])
-    error_message = ""
+    error_message = "must match 512|1024|2048|3072|4096|6144|8192|10240|12288|(0.5|1|2|3|4|6|8|10|12) GB"
   }
   validation {
     condition = alltrue([
@@ -244,7 +244,7 @@ EOT
         v.source_configuration.image_repository == null || (can(regex("([0-9]{12}\\.dkr\\.ecr\\.[a-z\\-]+-[0-9]{1,2}\\.amazonaws\\.com\\/.*)|(^public\\.ecr\\.aws\\/.+\\/.+)", v.source_configuration.image_repository.image_identifier)))
       )
     ])
-    error_message = ""
+    error_message = "must match ([0-9]{12}\\.dkr\\.ecr\\.[a-z\\-]+-[0-9]{1,2}\\.amazonaws\\.com\\/.*)|(^public\\.ecr\\.aws\\/.+\\/.+)"
   }
   # Note: 20 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
